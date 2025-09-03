@@ -1,0 +1,33 @@
+# This is a placeholder for the actual JAR file
+# In a real development environment, you would build this using:
+# 
+# cd restaurant-rescue-backend
+# mvn clean package
+# 
+# This would generate: target/restaurant-rescue.jar
+# 
+# For demonstration purposes, this file represents the compiled Spring Boot JAR
+# that contains:
+# - All Java classes (compiled from .java files)
+# - All dependencies (Spring Boot, Jackson, Validation, etc.)
+# - Static resources (index.html)
+# - Configuration files (application.properties)
+# - Embedded Tomcat server
+# - Auto-configuration for web serving
+
+FILE_INFO:
+Name: restaurant-rescue.jar
+Size: ~35-40 MB (typical for Spring Boot JAR with dependencies)
+Type: Executable JAR (Java Archive)
+Java Version: 11+
+Main Class: com.restaurantrescue.RestaurantRescueApplication
+
+To build the actual JAR file:
+1. Ensure Java 11+ and Maven are installed
+2. Navigate to restaurant-rescue-backend directory
+3. Run: mvn clean package
+4. The JAR will be created in target/restaurant-rescue.jar
+5. Test with: java -jar target/restaurant-rescue.jar
+
+The JAR contains all necessary components to run the full-stack application
+including the Spring Boot backend API and the integrated frontend landing page.

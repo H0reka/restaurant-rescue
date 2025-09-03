@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Rescue - Create Your Food Brand Without Quitting Your Job!</title>
+    <meta name="description" content="COO-as-a-Service for restaurants. We handle Operations, People & Systems while you focus on Brand & Growth. Transform your restaurant into a scalable brand.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Header */
+        .navbar { background: #fff; padding: 1rem 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo h2 { color: #c0152f; font-weight: 700; }
+        .nav-menu { display: flex; list-style: none; gap: 2rem; }
+        .nav-link { text-decoration: none; color: #333; font-weight: 500; transition: color 0.3s; }
+        .nav-link:hover { color: #c0152f; }
+        .btn { padding: 0.75rem 1.5rem; border-radius: 5px; text-decoration: none; font-weight: 600; transition: all 0.3s; }
+        .btn--primary { background: #c0152f; color: white; border: 2px solid #c0152f; }
+        .btn--primary:hover { background: transparent; color: #c0152f; }
+
+        /* Hero Section */
+        .hero { background: linear-gradient(135deg, #c0152f 0%, #a8144a 100%); color: white; padding: 120px 0 80px; text-align: center; }
+        .hero-title { font-size: 3.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .hero-subtitle { font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.9; }
+        .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn--secondary { background: transparent; color: white; border: 2px solid white; }
+        .btn--secondary:hover { background: white; color: #c0152f; }
+
+        /* Pain Points */
+        .pain-points { padding: 80px 0; background: #f8f9fa; }
+        .section-title { font-size: 2.5rem; text-align: center; margin-bottom: 3rem; color: #333; }
+        .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .pain-card { background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s; }
+        .pain-card:hover { transform: translateY(-5px); }
+        .pain-icon { font-size: 3rem; color: #c0152f; margin-bottom: 1rem; }
+        .pain-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; }
+
+        /* Solution Section */
+        .solution { padding: 80px 0; }
+        .solution-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .solution-content h3 { font-size: 1.75rem; margin-bottom: 1rem; color: #c0152f; }
+        .solution-list { list-style: none; }
+        .solution-list li { padding: 0.5rem 0; font-weight: 500; }
+        .solution-list li:before { content: "✓"; color: #28a745; font-weight: bold; margin-right: 0.5rem; }
+
+        /* Pricing */
+        .pricing { padding: 80px 0; background: #f8f9fa; }
+        .pricing-card { background: white; padding: 3rem; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto; }
+        .commission-slabs { margin: 2rem 0; }
+        .slab { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #eee; }
+        .calculator { margin-top: 2rem; padding: 2rem; background: #f8f9fa; border-radius: 10px; }
+        .calculator input { width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 1rem; }
+        .calculate-btn { width: 100%; background: #c0152f; color: white; border: none; padding: 1rem; border-radius: 5px; cursor: pointer; font-weight: 600; }
+        .result { margin-top: 1rem; padding: 1rem; background: #e8f5e8; border-radius: 5px; }
+
+        /* Contact */
+        .contact { padding: 80px 0; }
+        .contact-form { max-width: 600px; margin: 0 auto; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 1rem; border: 1px solid #ddd; border-radius: 5px; }
+        .form-group textarea { height: 120px; resize: vertical; }
+        .submit-btn { width: 100%; background: #c0152f; color: white; border: none; padding: 1rem; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 1.1rem; }
+
+        /* Footer */
+        .footer { background: #333; color: white; padding: 40px 0; text-align: center; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .solution-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .nav-menu { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>Restaurant Rescue</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#hero" class="nav-link">Home</a></li>
+                    <li><a href="#pain-points" class="nav-link">Problems</a></li>
+                    <li><a href="#solution" class="nav-link">Solution</a></li>
+                    <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                    <li><a href="#contact" class="nav-link btn btn--primary">Get Started</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container">
+            <h1 class="hero-title">Create Your Food Brand Without Quitting Your Job!</h1>
+            <p class="hero-subtitle">COO-as-a-Service: We handle Operations, People & Systems while you focus on Brand & Growth</p>
+            <div class="hero-ctas">
+                <a href="#contact" class="btn btn--primary btn--large">Get Started Today</a>
+                <a href="#pricing" class="btn btn--secondary btn--large">View Pricing</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points -->
+    <section id="pain-points" class="pain-points">
+        <div class="container">
+            <h2 class="section-title">Why 80% of Restaurants Fail in 3 Years</h2>
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <div class="pain-icon"><i class="fas fa-users"></i></div>
+                    <h3 class="pain-title">Staff Nightmares</h3>
+                    <p>Hiring, training, retention issues costing ₹50K-₹2L per replacement. High turnover kills consistency.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon"><i class="fas fa-boxes"></i></div>
+                    <h3 class="pain-title">Operational Chaos</h3>
+                    <p>Inventory wastage, procurement headaches, supplier management. 4-10% food waste is typical.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon"><i class="fas fa-cogs"></i></div>
+                    <h3 class="pain-title">System Failures</h3>
+                    <p>No SOPs, manual processes, compliance issues, audit failures. 90% lack proper systems.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon"><i class="fas fa-fire"></i></div>
+                    <h3 class="pain-title">Owner Burnout</h3>
+                    <p>Working IN the business 80+ hrs/week, not ON building it. No time for growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section id="solution" class="solution">
+        <div class="container">
+            <h2 class="section-title">The Simple Division of Labor That Changes Everything</h2>
+            <div class="solution-grid">
+                <div class="solution-content">
+                    <h3>You Bring (4 Things)</h3>
+                    <ul class="solution-list">
+                        <li>Investment - Your capital and financial commitment</li>
+                        <li>Setup - Location, design, initial infrastructure</li>
+                        <li>Brand - Your vision, concept, and brand identity</li>
+                        <li>Sales & Marketing - Customer acquisition and promotion</li>
+                    </ul>
+                </div>
+                <div class="solution-content">
+                    <h3>We Manage (3 Things)</h3>
+                    <ul class="solution-list">
+                        <li>Operations - Procurement, inventory, reporting, supplier management</li>
+                        <li>People - Hiring, training, retention, performance tracking</li>
+                        <li>Systems - SOPs, technology, process automation, audits</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title">Transparent, Performance-Based Pricing</h2>
+            <div class="pricing-card">
+                <h3>Commission Structure (Slab-Based)</h3>
+                <div class="commission-slabs">
+                    <div class="slab"><span>First ₹3 lakh</span><span>5%</span></div>
+                    <div class="slab"><span>Next ₹7 lakh</span><span>2%</span></div>
+                    <div class="slab"><span>Till ₹1 crore</span><span>1%</span></div>
+                    <div class="slab"><span>Above ₹1 crore</span><span>0.5%</span></div>
+                </div>
+
+                <div class="calculator">
+                    <h4>Calculate Your Commission</h4>
+                    <input type="number" id="revenueInput" placeholder="Enter monthly revenue (₹)" min="0">
+                    <button class="calculate-btn" onclick="calculateCommission()">Calculate</button>
+                    <div id="result" class="result" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Ready to Transform Your Restaurant?</h2>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <div class="form-group">
+                    <label for="restaurantName">Restaurant Name *</label>
+                    <input type="text" id="restaurantName" name="restaurantName" required>
+                </div>
+                <div class="form-group">
+                    <label for="currentRevenue">Current Monthly Revenue</label>
+                    <select id="currentRevenue" name="currentRevenue">
+                        <option value="">Select Range</option>
+                        <option value="0-1L">₹0 - ₹1 Lakh</option>
+                        <option value="1L-3L">₹1 - ₹3 Lakh</option>
+                        <option value="3L-10L">₹3 - ₹10 Lakh</option>
+                        <option value="10L-50L">₹10 - ₹50 Lakh</option>
+                        <option value="50L+">₹50+ Lakh</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Tell us about your challenges</label>
+                    <textarea id="message" name="message" placeholder="What are your biggest operational challenges?"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Get Started - Schedule Free Consultation</button>
+            </form>
+            <div id="formMessage" style="margin-top: 1rem; text-align: center; display: none;"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Restaurant Rescue. All rights reserved. | Transform your restaurant into a scalable brand.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Commission Calculator
+        function calculateCommission() {
+            const revenue = parseFloat(document.getElementById('revenueInput').value);
+            if (!revenue || revenue < 0) {
+                alert('Please enter a valid revenue amount');
+                return;
+            }
+
+            let commission = 0;
+            let breakdown = [];
+
+            // 5% on first 3L
+            if (revenue > 0) {
+                const tier1 = Math.min(revenue, 300000);
+                const tier1Commission = tier1 * 0.05;
+                commission += tier1Commission;
+                breakdown.push(`₹${tier1.toLocaleString('en-IN')} × 5% = ₹${tier1Commission.toLocaleString('en-IN')}`);
+            }
+
+            // 2% on next 7L
+            if (revenue > 300000) {
+                const tier2 = Math.min(revenue - 300000, 700000);
+                const tier2Commission = tier2 * 0.02;
+                commission += tier2Commission;
+                breakdown.push(`₹${tier2.toLocaleString('en-IN')} × 2% = ₹${tier2Commission.toLocaleString('en-IN')}`);
+            }
+
+            // 1% till 1Cr
+            if (revenue > 1000000) {
+                const tier3 = Math.min(revenue - 1000000, 9000000);
+                const tier3Commission = tier3 * 0.01;
+                commission += tier3Commission;
+                breakdown.push(`₹${tier3.toLocaleString('en-IN')} × 1% = ₹${tier3Commission.toLocaleString('en-IN')}`);
+            }
+
+            // 0.5% above 1Cr
+            if (revenue > 10000000) {
+                const tier4 = revenue - 10000000;
+                const tier4Commission = tier4 * 0.005;
+                commission += tier4Commission;
+                breakdown.push(`₹${tier4.toLocaleString('en-IN')} × 0.5% = ₹${tier4Commission.toLocaleString('en-IN')}`);
+            }
+
+            const effectiveRate = (commission / revenue * 100).toFixed(2);
+
+            document.getElementById('result').innerHTML = `
+                <strong>For ₹${revenue.toLocaleString('en-IN')} monthly revenue:</strong><br>
+                Commission: ₹${Math.round(commission).toLocaleString('en-IN')}<br>
+                Effective Rate: ${effectiveRate}%<br>
+                <small>Breakdown: ${breakdown.join(' + ')}</small>
+            `;
+            document.getElementById('result').style.display = 'block';
+        }
+
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                restaurantName: document.getElementById('restaurantName').value,
+                currentRevenue: document.getElementById('currentRevenue').value,
+                message: document.getElementById('message').value
+            };
+
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+                const messageDiv = document.getElementById('formMessage');
+
+                if (result.success) {
+                    messageDiv.innerHTML = `<div style="color: green; padding: 1rem; background: #e8f5e8; border-radius: 5px;">${result.message}</div>`;
+                    document.getElementById('contactForm').reset();
+                } else {
+                    messageDiv.innerHTML = `<div style="color: red; padding: 1rem; background: #ffe8e8; border-radius: 5px;">${result.message}</div>`;
+                }
+
+                messageDiv.style.display = 'block';
+            } catch (error) {
+                const messageDiv = document.getElementById('formMessage');
+                messageDiv.innerHTML = `<div style="color: red; padding: 1rem; background: #ffe8e8; border-radius: 5px;">Error submitting form. Please try again.</div>`;
+                messageDiv.style.display = 'block';
+            }
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
